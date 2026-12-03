@@ -20,11 +20,11 @@ function brandPage(params: CatalogParams, brands: string[]) {
 function audiencePage(params: CatalogParams) {
   const publico = queryText(params.publico);
   const clean = !queryText(params.q) && !queryText(params.marca) && !queryText(params.tamano);
-  return clean && publico in audienceTitles ? publico : "";
+  return clean && Object.hasOwn(audienceTitles, publico) ? publico : "";
 }
 
 export async function generateMetadata({ searchParams }: PageProps<"/catalogo">): Promise<Metadata> {
-  // ponytail: la lista de marcas se consulta aquí y otra vez en la página. Es una consulta
+  // La lista de marcas se consulta aquí y otra vez en la página. Es una consulta
   // corta; si llegara a pesar, envolver listBrands con cache() de React.
   const params = await searchParams;
   const brand = brandPage(params, await listBrands());
@@ -71,12 +71,13 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalogo
   ]);
   const filtering = Boolean(q || marca || publico || tamano);
   const brand = brandPage(params, brands);
+  const audience = audiencePage(params);
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-12 pb-24 sm:px-8">
       <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4 motion-safe:animate-unveil">
         <h1 className="font-display text-5xl font-light tracking-tight text-balance sm:text-6xl">
-          {brand ? `Perfumes ${brand}` : audiencePage(params) ? audienceTitles[audiencePage(params)] : "Catálogo"}
+          {brand ? `Perfumes ${brand}` : audience ? audienceTitles[audience] : "Catálogo"}
         </h1>
         <p className="text-sm text-ink-soft tabular-nums">
           {products.length} {products.length === 1 ? "perfume" : "perfumes"}

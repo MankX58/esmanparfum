@@ -1,14 +1,27 @@
 # Ésman Parfum
 
-Proyecto web de Ésman Parfum.
+Tienda en línea de Ésman Parfum para descubrir y comprar perfumes originales en Colombia.
 
-## Descripción
+## Qué es y para qué existe
 
-Ésman Parfum es una tienda online orientada a ofrecer una experiencia de compra clara, rápida y fácil de usar.
+El sitio reúne un catálogo de perfumes internacionales para hombre, mujer y unisex. Su objetivo es que cada cliente pueda encontrar una fragancia, comparar marcas, tamaños y precios, hacer el pedido en línea y recibirlo en su municipio. Si no encuentra lo que busca, puede solicitar una cotización.
+
+La experiencia pública incluye:
+
+- Un catálogo que permite buscar por nombre o marca, filtrar por público, marca y tamaño, y ordenar por precio.
+- Una página para cada perfume con sus presentaciones, disponibilidad, precio y detalles.
+- Carrito y checkout con costos de envío según el destino.
+- Pago en línea con Wompi o pago por transferencia, según las opciones habilitadas por la tienda.
+- Consulta del estado de los pedidos y avisos por correo en los cambios de estado configurados.
+- Solicitudes de cotización para perfumes que no aparecen en el catálogo.
+
+El panel privado permite administrar productos, fotos, inventario, compras, pedidos, cotizaciones, clientes, ventas y gastos. También reúne herramientas para revisar costos, precios, caja y ajustes de la tienda. De esta forma, el mismo proyecto cubre tanto la compra del cliente como la operación diaria del negocio.
+
+La tienda está pensada primero para clientes en Colombia que suelen llegar desde redes sociales y comprar desde el teléfono. Por eso prioriza una navegación sencilla, información clara, pagos seguros y una presentación visual sobria.
 
 ## Estado
 
-Proyecto en desarrollo.
+Proyecto en desarrollo. Las funciones disponibles dependen de la configuración de servicios externos y de los datos cargados en el catálogo.
 
 ## Requisitos
 
@@ -20,8 +33,8 @@ Proyecto en desarrollo.
 1. Clona el repositorio:
 
    ```bash
-   git clone https://github.com/MankX58/velare.git
-   cd velare-shop
+   git clone https://github.com/MankX58/esmanparfum.git
+   cd esmanparfum
    ```
 
 2. Crea un archivo `.env.local` a partir de `.env.example`.

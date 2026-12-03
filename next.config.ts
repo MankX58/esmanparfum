@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
+    agentUpgrade: "security",
     // Subir una foto pasa por una acción del servidor, que por defecto acepta hasta 1 MB.
     // La foto llega ya reducida por el navegador (unos 300 KB); 2 MB deja margen de sobra.
     serverActions: { bodySizeLimit: "2mb" },
