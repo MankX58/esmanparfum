@@ -39,7 +39,7 @@ export default async function ProductPage({ params }: PageProps<"/producto/[slug
   const title = [product.brand, product.name].filter(Boolean).join(" ");
 
   // Datos del producto en el formato que leen los buscadores (schema.org), para que puedan
-  // mostrar el precio en los resultados. La disponibilidad solo se declara si hay stock.
+  // mostrar el precio en los resultados.
   // El segundo bloque es el camino hasta el perfume (Ésman Parfum › Catálogo › Marca › Perfume), que
   // los buscadores muestran en el resultado en lugar de la dirección.
   const trail = [
@@ -66,7 +66,8 @@ export default async function ProductPage({ params }: PageProps<"/producto/[slug
           priceCurrency: "COP",
           price: product.list_price,
           itemCondition: "https://schema.org/NewCondition",
-          availability: product.in_stock ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+          // Igual que en /merchant-feed.xml: sin stock también se puede comprar (bajo pedido).
+          availability: "https://schema.org/InStock",
           seller: { "@type": "Organization", name: "Ésman Parfum" },
         },
       },

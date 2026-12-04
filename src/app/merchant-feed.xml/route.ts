@@ -1,5 +1,5 @@
 import { sql } from "@/lib/db";
-import { absoluteUrl, deliveryDays, siteUrl } from "@/lib/site";
+import { absoluteUrl, siteUrl } from "@/lib/site";
 
 // Se arma cuando Google lo pide, igual que el mapa del sitio: precios y stock siempre al día.
 export const dynamic = "force-dynamic";
@@ -13,7 +13,6 @@ type Row = {
   description: string | null;
   list_price: number;
   images: string[];
-  in_stock: boolean;
   group_id: number;
 };
 
@@ -25,19 +24,17 @@ const tag = (name: string, value: string | number | null | undefined) =>
 // /merchant-feed.xml: el catálogo para Google Merchant Center (RSS 2.0 con campos "g:").
 // Cada tamaño es un producto; los tamaños del mismo perfume comparten item_group_id.
 // Sin foto, Google no acepta el producto: esos perfumes se dejan fuera.
+// Todos van "in_stock": sin stock se venden bajo pedido igual (la página deja comprarlos) y el plazo
+// de entrega está en Merchant Center. "backorder" hacía que Google casi no los mostrara.
 // ponytail: sin GTIN (perfumes de marcas árabes casi no lo traen), por eso identifier_exists = no.
 // El envío y las devoluciones se configuran en Merchant Center, no aquí.
 export async function GET() {
   const rows = (await sql`
-    select p.slug, p.name, p.brand, p.audience, p.size_ml, p.description, p.list_price, p.images, s.stock > 0 as in_stock,
+    select p.slug, p.name, p.brand, p.audience, p.size_ml, p.description, p.list_price, p.images,
            coalesce(p.parent_id, p.id) as group_id
     from products p
-    join product_stats s on s.product_id = p.id
     where p.is_active and cardinality(p.images) > 0
     order by p.id`) as Row[];
-
-  // Los "bajo pedido" exigen fecha de disponibilidad: hoy + el plazo máximo de entrega (hora de Colombia, UTC-5).
-  const backorderDate = `${new Date(Date.now() + (deliveryDays.max * 24 - 5) * 36e5).toISOString().slice(0, 10)}T00:00-05:00`;
 
   const items = rows
     .map((p) => {
@@ -50,8 +47,7 @@ ${tag("description", description)}
 ${tag("link", absoluteUrl(`/producto/${p.slug}`))}
 ${tag("image_link", absoluteUrl(p.images[0]))}
 ${p.images.slice(1, 10).map((image) => tag("additional_image_link", absoluteUrl(image))).join("")}
-${tag("availability", p.in_stock ? "in_stock" : "backorder")}
-${p.in_stock ? "" : tag("availability_date", backorderDate)}
+${tag("availability", "in_stock")}
 ${tag("price",`${p.list_price} COP`)}
 ${tag("brand", p.brand ?? "Ésman Parfum")}
 ${tag("condition", "new")}
