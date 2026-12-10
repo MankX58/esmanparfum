@@ -25,7 +25,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       <header className="sticky top-0 z-20 border-b border-line bg-paper/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-8">
           <Link href="/" aria-label="Ésman Parfum, inicio" className="inline-flex min-h-11 items-center">
-            <Logo className="h-9 sm:h-10" />
+            <Logo tone="green" className="h-9 sm:h-10" />
           </Link>
           <nav aria-label="Principal" className="group/nav flex items-center gap-3 text-sm sm:gap-8">
             <Link href="/catalogo" className={`${navText} ${navLink}`}>
