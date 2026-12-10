@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { buttonStyles } from "@/components/button";
 import type { ProductSize } from "@/lib/catalog";
 import { formatCOP } from "@/lib/format";
+import { deliveryDays, stockArrival } from "@/lib/site";
 import { AddToCart, useAddToCart } from "./add-to-cart";
 
 // Precio, tamaños, stock y botón de compra de un perfume. Elegir otro tamaño NO cambia de página:
@@ -88,7 +89,10 @@ export function SizePurchase({ sizes, initialId }: { sizes: ProductSize[]; initi
             En stock
           </span>
         )}
-        Te lo enviamos después de confirmar tu pago.
+        {/* key: el texto cambia con la animación del precio al elegir otro tamaño. */}
+        <span key={`${size.id}-plazo`} className="motion-safe:animate-swap">
+          {size.in_stock ? `Llega ${stockArrival}.` : `Llega en unos ${deliveryDays.max} días después de confirmar tu pago.`}
+        </span>
       </p>
 
       <div ref={buyRef} className="mt-8">

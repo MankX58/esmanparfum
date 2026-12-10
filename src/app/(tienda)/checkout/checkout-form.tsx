@@ -12,7 +12,7 @@ import { formatCOP } from "@/lib/format";
 import { lineDiscount, type PromoCode } from "@/lib/promo";
 import { SearchSelect } from "@/components/search-select";
 import { cityOptions, shippingFor, shippingZones, zoneOf, type ShippingRates } from "@/lib/shipping";
-import { deliveryWindow } from "@/lib/site";
+import { arrivalText } from "@/lib/site";
 import { useServerForm } from "@/lib/use-server-form";
 import { getCartProducts } from "../carrito/actions";
 import { checkPromo, createOrder } from "./actions";
@@ -217,6 +217,7 @@ export function CheckoutForm({ defaultName, shippingRates }: { defaultName: stri
                   <span className="text-ink-soft">
                     {cart[product.id]} × {product.name}
                     {product.size_ml ? `, ${product.size_ml} ml` : ""}
+                    {product.in_stock && <span className="block text-xs text-ok">En stock</span>}
                   </span>
                   <span className="shrink-0 tabular-nums">{formatCOP(product.list_price * cart[product.id])}</span>
                 </li>
@@ -306,7 +307,11 @@ export function CheckoutForm({ defaultName, shippingRates }: { defaultName: stri
         </div>
 
         <p className="mt-6 text-xs leading-relaxed text-ink-soft">
-          Si pagas hoy, tu pedido llegaría {deliveryWindow()}.
+          {arrivalText(
+            lines.filter((product) => product.in_stock).length,
+            lines.length,
+            cityCode !== "" && ["medellin", "aburra"].includes(zoneOf(cityCode)),
+          )}
         </p>
       </aside>
     </form>

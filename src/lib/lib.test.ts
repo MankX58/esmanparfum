@@ -9,6 +9,7 @@ import { monthLabel, parsePeriod } from "./period.ts";
 import { suggestPrice } from "./pricing.ts";
 import { lineDiscount, normalizeCode, validCode } from "./promo.ts";
 import { cityOptions, findCity, shippingFor, zoneOf } from "./shipping.ts";
+import { arrivalText } from "./site.ts";
 import { integritySignature, orderIdFromReference, paymentReference, verifyEventSignature } from "./wompi-signature.ts";
 
 test("parseMoney acepta pesos con o sin puntos de miles", () => {
@@ -157,4 +158,15 @@ test("el envío se calcula por la zona del municipio (código DANE)", () => {
   assert.equal(shippingFor("05266", rates), 10000); // Envigado
   assert.equal(shippingFor("91001", rates), null); // Leticia: se coordina
   assert.equal(shippingFor("99999", rates), null); // código que no existe
+});
+
+test("arrivalText da el plazo según el stock y la ciudad, sin decir por qué", () => {
+  const hoy = new Date("2026-12-10T15:00:00Z"); // 10 de diciembre, 10 a. m. en Colombia
+  assert.equal(arrivalText(1, 1, true, hoy), "Si pagas hoy, tu pedido llegaría entre el 12 y el 13 de diciembre.");
+  assert.match(arrivalText(1, 1, false, hoy), /^Tu pedido está en stock: llega en 2 a 3 días a Medellín/);
+  assert.equal(arrivalText(0, 2, true, hoy), "Si pagas hoy, tu pedido llegaría entre el 22 y el 25 de diciembre.");
+  assert.equal(
+    arrivalText(1, 2, true, hoy),
+    "Lo que está en stock llegaría entre el 12 y el 13 de diciembre. Lo demás llegaría entre el 22 y el 25 de diciembre, en otro envío.",
+  );
 });

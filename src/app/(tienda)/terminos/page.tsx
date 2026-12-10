@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalLink, LegalPage, ResponsibleParty, type LegalSection } from "@/components/store/legal-page";
 import { getStoreSettings } from "@/lib/orders";
-import { deliveryEstimate } from "@/lib/site";
+import { deliveryText } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Términos y condiciones",
@@ -53,9 +53,8 @@ export default async function TermsPage() {
             forma distinta.
           </p>
           <p>
-            Muchos productos se venden bajo pedido: los conseguimos con el proveedor después de que pagas. Si un producto se agota
-            con el proveedor y no podemos conseguirlo, te avisamos y te devolvemos todo lo que pagaste, o te ofrecemos otro si lo
-            prefieres.
+            Si después de tu pago un producto se agota y no podemos entregártelo, te avisamos y te devolvemos todo lo que pagaste, o
+            te ofrecemos otro si lo prefieres.
           </p>
           <p>
             Ésman Parfum no es distribuidor oficial ni está afiliada a las marcas que vende. Los nombres y logos de las marcas pertenecen a
@@ -136,9 +135,9 @@ export default async function TermsPage() {
       body: (
         <>
           <p>
-            Enviamos a todo Colombia a la dirección que indiques en el pedido. La entrega tarda {deliveryEstimate} aproximadamente,
-            contados desde que se confirma tu pago. Es un tiempo estimado: puede variar por la disponibilidad del proveedor, la
-            transportadora o la ciudad de destino. Si hay un retraso importante, te avisamos.
+            Enviamos a todo Colombia a la dirección que indiques en el pedido. {deliveryText} Los días cuentan desde que se confirma
+            tu pago y son un tiempo estimado: pueden variar por la disponibilidad del producto, la transportadora o la ciudad de
+            destino. Si hay un retraso importante, te avisamos.
           </p>
           <p>
             El costo del envío depende del municipio de entrega y se muestra antes de confirmar el pedido. Los perfumes contienen

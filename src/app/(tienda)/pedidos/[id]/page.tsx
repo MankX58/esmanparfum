@@ -10,7 +10,7 @@ import { getOrder, getOrderItems, getStoreSettings, isToShip, showsCode } from "
 import { ActionButton } from "@/components/action-button";
 import { QrImage } from "@/components/store/qr-image";
 import { SpamNotice } from "@/components/store/spam-notice";
-import { deliveryEstimate } from "@/lib/site";
+import { deliveryText } from "@/lib/site";
 import { applyTransaction, checkoutFields, fetchTransaction, wompiConfigured, wompiTestMode } from "@/lib/wompi";
 import { cancelOrder, confirmDelivery } from "../actions";
 import { ReportPaymentForm } from "../report-payment-form";
@@ -177,7 +177,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/pe
             <section className="border border-line bg-surface p-6">
               <h2 className="font-display text-2xl">Preparando tu pedido</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Wompi confirmó tu pago. Estamos alistando tu pedido; cuando salga, aquí verás la guía de envío. La entrega tarda {deliveryEstimate} aproximadamente.
+                Wompi confirmó tu pago. Estamos alistando tu pedido; cuando salga, aquí verás la guía de envío.
               </p>
             </section>
           )}
@@ -227,8 +227,8 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/pe
             </p>
             {order.status !== "delivered" && order.status !== "cancelled" && (
               <p className="mt-3 text-sm leading-relaxed">
-                <span className="font-medium">Tiempo de entrega:</span> {deliveryEstimate} aproximadamente, contados desde que se
-                confirma tu pago.
+                <span className="font-medium">Tiempo de entrega:</span> {deliveryText} Los días cuentan desde que se confirma tu
+                pago.
               </p>
             )}
           </section>
