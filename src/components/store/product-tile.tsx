@@ -36,14 +36,17 @@ const sheen = (
 // `className` fija el tamaño del texto (text-sm, text-base, text-2xl...): todo lo de
 // dentro se mide en em, así la misma etiqueta sirve en pequeño y en grande.
 // `tone` fuerza uno de los cuatro tonos (0 a 3) en lugar del que le toca a la marca.
+// `sizes`: el ancho con que se ve la foto, para que no se descargue más grande de lo necesario.
 export function ProductLabel({
   product,
   className = "text-sm",
   tone,
+  sizes = "(min-width: 1024px) 25vw, 50vw",
 }: {
   product: StoreProduct;
   className?: string;
   tone?: number;
+  sizes?: string;
 }) {
   const colors = tone === undefined ? toneFor(product.brand ?? product.name) : tones[tone % tones.length];
   const photo = product.images[0];
@@ -54,7 +57,7 @@ export function ProductLabel({
           src={photo}
           alt={[product.brand, product.name].filter(Boolean).join(" ")}
           fill
-          sizes="(min-width: 1024px) 25vw, 50vw"
+          sizes={sizes}
           className="object-cover transition-transform duration-(--duration-slow) ease-smooth-out group-hover:scale-[1.04]"
         />
         {sheen}

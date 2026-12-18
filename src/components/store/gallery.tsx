@@ -42,7 +42,7 @@ export function Gallery({
             src={slide.src}
             alt={alt}
             fill
-            priority
+            preload
             sizes="(min-width: 1024px) 32rem, 100vw"
             className="object-cover motion-safe:animate-settle"
             // Con la primera foto cargada se mide su tono de fondo (una sola vez).

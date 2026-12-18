@@ -12,7 +12,7 @@ import { formatCOP } from "@/lib/format";
 import { lineDiscount, type PromoCode } from "@/lib/promo";
 import { SearchSelect } from "@/components/search-select";
 import { cityOptions, shippingFor, shippingZones, zoneOf, type ShippingRates } from "@/lib/shipping";
-import { arrivalText } from "@/lib/site";
+import { arrivalDates } from "@/lib/site";
 import { useServerForm } from "@/lib/use-server-form";
 import { getCartProducts } from "../carrito/actions";
 import { checkPromo, createOrder } from "./actions";
@@ -48,6 +48,8 @@ export function CheckoutForm({ defaultName, shippingRates }: { defaultName: stri
   const [cityCode, setCityCode] = useState("");
   const rate = cityCode ? shippingFor(cityCode, shippingRates) : null;
   const shippingFee = rate ?? 0;
+  const local = cityCode !== "" && ["medellin", "aburra"].includes(zoneOf(cityCode));
+  const arrival = arrivalDates(lines.filter((product) => product.in_stock).length, lines.length, local, cityCode !== "");
   const zoneLabel = cityCode ? shippingZones.find((zone) => zone.id === zoneOf(cityCode))?.label : null;
 
   // Cómo va a pagar: Wompi o transferencia. Los dos cuestan lo mismo.
@@ -251,7 +253,22 @@ export function CheckoutForm({ defaultName, shippingRates }: { defaultName: stri
                   {formatCOP(subtotal - discount + shippingFee)}
                 </dd>
               </div>
+              {/* La fecha pesa como el total: es lo segundo que el cliente quiere saber. */}
+              <div className="flex justify-between gap-4 border-t border-line pt-3 text-base font-medium">
+                <dt>Fecha de entrega</dt>
+                <dd key={`${cityCode}-${arrival.length}`} className="flex flex-col gap-2 text-right tabular-nums motion-safe:animate-swap">
+                  {arrival.map((part) => (
+                    <span key={part.value} className={part.value === "Elige tu ciudad" ? "font-normal text-ink-soft" : undefined}>
+                      {part.value}
+                      {part.note && <span className="block text-xs font-normal text-ink-faint">{part.note}</span>}
+                    </span>
+                  ))}
+                </dd>
+              </div>
             </dl>
+            <p className="mt-3 text-xs leading-relaxed text-ink-faint">
+              Si pagas hoy. Los días cuentan desde que se confirma tu pago.
+            </p>
           </>
         )}
 
@@ -306,13 +323,6 @@ export function CheckoutForm({ defaultName, shippingRates }: { defaultName: stri
           )}
         </div>
 
-        <p className="mt-6 text-xs leading-relaxed text-ink-soft">
-          {arrivalText(
-            lines.filter((product) => product.in_stock).length,
-            lines.length,
-            cityCode !== "" && ["medellin", "aburra"].includes(zoneOf(cityCode)),
-          )}
-        </p>
       </aside>
     </form>
   );

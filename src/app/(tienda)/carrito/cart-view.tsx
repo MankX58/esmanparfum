@@ -79,7 +79,7 @@ export function CartView() {
         {lines.map((product) => (
           <li key={product.id} className="flex gap-4 border-t border-line py-6 sm:gap-6">
             <Link href={`/producto/${product.slug}`} tabIndex={-1} aria-hidden className="group w-20 shrink-0 sm:w-28">
-              <ProductLabel product={product} className="text-[6px] sm:text-[9px]" />
+              <ProductLabel product={product} className="text-[6px] sm:text-[9px]" sizes="7rem" />
             </Link>
             <div className="flex min-w-0 flex-1 flex-col gap-3">
               <div className="flex items-start justify-between gap-4">

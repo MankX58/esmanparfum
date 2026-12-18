@@ -130,7 +130,14 @@ export default async function HomePage() {
                   className="group block rotate-(--tilt) shadow-[0_18px_40px_-18px_oklch(0.22_0.02_136/0.7)] transition duration-(--duration-fast) ease-smooth-out hover:-translate-y-3 hover:rotate-0 motion-safe:animate-deal"
                 >
                   <ViewTransition name={transitionName(product.id)} share="morph" default="none">
-                    <ProductLabel product={product} tone={heroTones[index]} className="text-[10px] sm:text-sm" />
+                    {/* Las cajas del abanico miden 2/5 de la columna, hasta 14rem: así la foto se descarga
+                        a ese tamaño y no al de media pantalla. */}
+                    <ProductLabel
+                      product={product}
+                      tone={heroTones[index]}
+                      className="text-[10px] sm:text-sm"
+                      sizes="(min-width: 640px) 14rem, 40vw"
+                    />
                   </ViewTransition>
                 </Link>
               </div>
